@@ -1,0 +1,44 @@
+services:
+  mongodb:
+    image: mongo:8.0
+    container_name: autoapply-mongodb
+    restart: unless-stopped
+    ports:
+      - '27017:27017'
+    volumes:
+      - autoapply_mongo_data:/data/db
+
+  backend:
+    build:
+      context: .
+      dockerfile: apps/backend/Dockerfile
+    container_name: autoapply-backend
+    restart: unless-stopped
+    ports:
+      - '4000:4000'
+    environment:
+      PORT: 4000
+      NODE_ENV: production
+      MONGODB_URI: mongodb://mongodb:27017/autoapply_pro
+      JWT_SECRET: ${JWT_SECRET:-change-this-secret-in-production-min-32-chars}
+      DASHBOARD_ORIGIN: http://localhost:5173
+      UPLOAD_DIR: /app/uploads
+    depends_on:
+      - mongodb
+    volumes:
+      - autoapply_uploads:/app/uploads
+
+  dashboard:
+    build:
+      context: .
+      dockerfile: apps/dashboard/Dockerfile
+    container_name: autoapply-dashboard
+    restart: unless-stopped
+    ports:
+      - '5173:80'
+    depends_on:
+      - backend
+
+volumes:
+  autoapply_mongo_data:
+  autoapply_uploads:

@@ -1,0 +1,30 @@
+{
+  "name": "autoapply-pro",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AutoApply Pro - Smart Job Application Autofill Platform (Dashboard, Chrome Extension, Backend API, Autofill Engine)",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -n backend,dashboard -c blue,green \"npm run dev --workspace=@autoapply/backend\" \"npm run dev --workspace=@autoapply/dashboard\"",
+    "dev:backend": "npm run dev --workspace=@autoapply/backend",
+    "dev:dashboard": "npm run dev --workspace=@autoapply/dashboard",
+    "build": "npm run build --workspace=@autoapply/shared-types && npm run build --workspace=@autoapply/validation && npm run build --workspace=@autoapply/autofill-engine && npm run build --workspace=@autoapply/backend && npm run build --workspace=@autoapply/dashboard && npm run build --workspace=@autoapply/extension",
+    "build:packages": "npm run build --workspace=@autoapply/shared-types && npm run build --workspace=@autoapply/validation && npm run build --workspace=@autoapply/autofill-engine",
+    "typecheck": "npm run typecheck --workspace=@autoapply/shared-types && npm run typecheck --workspace=@autoapply/validation && npm run typecheck --workspace=@autoapply/autofill-engine && npm run typecheck --workspace=@autoapply/backend && npm run typecheck --workspace=@autoapply/dashboard && npm run typecheck --workspace=@autoapply/extension",
+    "test": "vitest run",
+    "test:e2e": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.52.0",
+    "concurrently": "^9.1.2",
+    "jsdom": "^26.1.0",
+    "typescript": "^5.8.3",
+    "vitest": "^3.1.2"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

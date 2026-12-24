@@ -1,0 +1,76 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 60 8% 93%;
+    --foreground: 0 0% 13.3%;
+    --card: 60 12% 98%;
+    --card-foreground: 0 0% 13.3%;
+    --popover: 60 12% 98%;
+    --popover-foreground: 0 0% 13.3%;
+    --primary: 0 0% 13.3%;
+    --primary-foreground: 60 7% 86%;
+    --secondary: 60 6% 87%;
+    --secondary-foreground: 0 0% 13.3%;
+    --muted: 60 6% 88%;
+    --muted-foreground: 0 0% 38%;
+    --accent: 60 6% 84%;
+    --accent-foreground: 0 0% 13.3%;
+    --destructive: 0 65% 46%;
+    --destructive-foreground: 60 12% 98%;
+    --success: 152 54% 34%;
+    --success-foreground: 60 12% 98%;
+    --warning: 38 85% 44%;
+    --warning-foreground: 0 0% 13.3%;
+    --border: 60 4% 75%;
+    --input: 60 4% 75%;
+    --ring: 0 0% 13.3%;
+    --radius: 0.2rem;
+  }
+
+  .dark {
+    --background: 0 0% 13.3%;
+    --foreground: 60 7% 85%;
+    --card: 0 0% 10.6%;
+    --card-foreground: 60 7% 85%;
+    --popover: 0 0% 11.5%;
+    --popover-foreground: 60 7% 85%;
+    --primary: 60 7% 85%;
+    --primary-foreground: 0 0% 11%;
+    --secondary: 0 0% 18%;
+    --secondary-foreground: 60 7% 85%;
+    --muted: 0 0% 16.5%;
+    --muted-foreground: 60 4% 60%;
+    --accent: 0 0% 21%;
+    --accent-foreground: 60 7% 90%;
+    --destructive: 0 64% 58%;
+    --destructive-foreground: 0 0% 100%;
+    --success: 152 48% 48%;
+    --success-foreground: 0 0% 10%;
+    --warning: 38 82% 58%;
+    --warning-foreground: 0 0% 10%;
+    --border: 0 0% 25%;
+    --input: 0 0% 26%;
+    --ring: 60 7% 85%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans transition-colors duration-200;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-display tracking-tight;
+  }
+}
+
+.editorial-label {
+  @apply font-mono text-[10px] uppercase tracking-[0.16em];
+}
